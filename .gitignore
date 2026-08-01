@@ -1,0 +1,8 @@
+*.pyc
+__pycache__/
+*.egg-info/
+.qtk_cache/
+quantized_models/
+.env
+*.safetensors
+*.bin
