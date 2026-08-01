@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant-toolkit"
+version = "0.1.0"
+description = "Production-ready LLM quantization toolkit for GPTQ, AWQ, INT8, FP8, and more — across NVIDIA, AMD, Intel, Huawei, and Apple hardware."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+authors = [{ name = "QuantToolkit Contributors" }]
+keywords = ["llm", "quantization", "gptq", "awq", "vllm", "sglang", "inference"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "torch>=1.13",
+    "transformers>=4.36",
+    "accelerate>=0.25",
+    "safetensors>=0.4",
+    "numpy>=1.24",
+    "tqdm>=4.65",
+    "psutil>=5.9",
+    "sentencepiece>=0.2",  # for tokenizer compatibility
+]
+
+[project.optional-dependencies]
+gptq = ["auto-gptq>=0.7.0"]
+awq = ["auto-awq>=0.2.0"]
+bnb = ["bitsandbytes>=0.43"]
+vllm = ["vllm>=0.4.0"]
+sglang = ["sglang>=0.3.0"]
+all = [
+    "quant-toolkit[gptq,awq,bnb,vllm,sglang]",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "pytest-xdist>=3.5",
+    "ruff>=0.4",
+    "mypy>=1.9",
+]
+cpu = []  # pure-CPU install; no extra GPU deps
+
+[project.scripts]
+quant-toolkit = "quant_toolkit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/example/quant-toolkit"
+Documentation = "https://quant-toolkit.readthedocs.io"
+Repository = "https://github.com/example/quant-toolkit"
+"Bug Tracker" = "https://github.com/example/quant-toolkit/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["quant_toolkit*"]
+
+[tool.setuptools.package-data]
+quant_toolkit = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short --strict-markers"
+markers = [
+    "gpu: requires a CUDA or ROCm device",
+    "slow: integration / end-to-end test that downloads a model",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+strict = true
+ignore_missing_imports = true
