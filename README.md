@@ -34,14 +34,16 @@
 
 ## Installation
 
+### CPU only — base install
 ```bash
-# CPU only — minimal install
 pip install quant-toolkit
-
-# NVIDIA CUDA (GPTQ + AWQ + vLLM)
+```
+### NVIDIA CUDA (GPTQ + AWQ + vLLM)
+```bash
 pip install quant-toolkit[all]
-
-# Or pick what you need
+```
+### Or pick what you need
+```bash
 pip install quant-toolkit[gptq,awq]   # quantization algorithms
 pip install quant-toolkit[vllm]       # vLLM inference
 pip install quant-toolkit[sglang]     # SGLang inference
